@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الادمن</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="body1">
+    <nav class="main-nav">
+        <div class="nav-container">
+            <img src="https://img.icons8.com/color/48/feedback.png" alt="Logo" class="nav-logo">
+            <span class="nav-title">لوحة تحكم الادمن</span>
+            <ul class="nav-links">
+                <li><a href="index.html">واجهة المستخدم</a></li>
+                <li><a href="#">إدارة الطلبات</a></li>
+                <li><a href="#">تسجيل خروج</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="form1" style="max-width:900px;">
+        <div class="form-header">
+            <img src="https://img.icons8.com/color/96/feedback.png" alt="Admin Icon" class="form-icon">
+            <p>طلبات الشكاوى والاقتراحات</p>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+            <label for="filter-type">فلترة حسب النوع:</label>
+            <select id="filter-type">
+                <option value="all">الكل</option>
+                <option value="شكوى">الشكاوى</option>
+                <option value="اقتراح">الاقتراحات</option>
+            </select>
+        </div>
+        <div class="admin-table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>النوع</th>
+                        <th>الاسم</th>
+                        <th>الكلية</th>
+                        <th>القسم</th>
+                        <th>الصفة</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الرسالة</th>
+                        <th>الصورة</th>
+                        <th>الفيديو</th>
+                        <th>تاريخ الإرسال</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="requests-table-body">
+                    <!-- سيتم تعبئة الطلبات هنا ديناميكياً -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // جلب الطلبات من باك اند Flask عبر API
+        document.addEventListener('DOMContentLoaded', function () {
+            const tableBody = document.getElementById('requests-table-body');
+            const filterType = document.getElementById('filter-type');
+            let requestsData = [];
+
+            function renderTable(requests, filter) {
+                tableBody.innerHTML = '';
+                requests.filter(r => filter === 'all' || r.type === filter)
+                    .forEach(r => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${r.id}</td>
+                            <td>${r.type}</td>
+                            <td>${r.name}</td>
+                            <td>${r.college}</td>
+                            <td>${r.department}</td>
+                            <td>${r.role}</td>
+                            <td>${r.email}</td>
+                            <td>${r.message}</td>
+                            <td>${r.image ? `<img src="${r.image}" alt="صورة">` : '-'}</td>
+                            <td>${r.video ? `<video src="${r.video}" controls></video>` : '-'}</td>
+                            <td>${r.created_at}</td>
+                            <td>
+                                <button class="action-btn">حذف</button>
+                            </td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+            }
+
+            function fetchRequests() {
+                fetch('/api/requests')
+                    .then(res => res.json())
+                    .then(data => {
+                        requestsData = data;
+                        renderTable(requestsData, filterType.value);
+                    });
+            }
+
+            filterType.addEventListener('change', function () {
+                renderTable(requestsData, this.value);
+            });
+
+            fetchRequests();
+        });
+    </script>
+</body>
+</html>

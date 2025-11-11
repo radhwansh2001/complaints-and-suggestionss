@@ -1,0 +1,45 @@
+/* أضف هذه الأسطر إلى ملف index.css */
+.admin-table-container {
+    overflow-x: auto;
+    margin-top: 10px;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,87,184,0.08);
+    font-size: 0.97em;
+    direction: rtl;
+}
+.admin-table th, .admin-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2eafc;
+    text-align: center;
+}
+.admin-table th {
+    background: #0057b8;
+    color: #fff;
+    font-weight: bold;
+}
+.admin-table tr:hover {
+    background: #e2eafc;
+}
+.admin-table img, .admin-table video {
+    max-width: 60px;
+    max-height: 60px;
+    border-radius: 6px;
+}
+.admin-table .action-btn {
+    background: #00897b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background 0.2s;
+}
+.admin-table .action-btn:hover {
+    background: #0057b8;
+}
